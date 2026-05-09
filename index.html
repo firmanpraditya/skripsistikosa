@@ -1,0 +1,210 @@
+
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: var(--font-sans); }
+  .page { background: #faf9f6; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 2rem 2.5rem; max-width: 660px; margin: 0 auto; position: relative; }
+  .sticky { background: #fef9c3; border: 1px solid #fde68a; border-radius: 6px; padding: 10px 14px; font-size: 13px; color: #92400e; transform: rotate(-1.5deg); display: inline-block; margin: 6px 0; box-shadow: 2px 2px 6px rgba(0,0,0,0.08); line-height: 1.5; }
+  .sticky.blue { background: #dbeafe; border-color: #93c5fd; color: #1e3a8a; transform: rotate(0.8deg); }
+  .sticky.pink { background: #fce7f3; border-color: #f9a8d4; color: #831843; transform: rotate(-0.5deg); }
+  .sticky.green { background: #d1fae5; border-color: #6ee7b7; color: #065f46; transform: rotate(1deg); }
+  .title-block { border-bottom: 2.5px solid #e2e0d8; padding-bottom: 1rem; margin-bottom: 1.2rem; }
+  .main-title { font-size: 17px; font-weight: 500; color: var(--color-text-primary); line-height: 1.4; margin: 0 0 6px; }
+  .subtitle { font-size: 13px; color: var(--color-text-secondary); }
+  .section { margin-bottom: 1.4rem; }
+  .section-head { font-size: 14px; font-weight: 500; color: var(--color-text-primary); border-left: 3px solid #8b5cf6; padding-left: 8px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .bab { background: #ede9fe; border: 0.5px solid #c4b5fd; border-radius: var(--border-radius-md); padding: 10px 14px; margin-bottom: 8px; position: relative; }
+  .bab-num { font-size: 11px; font-weight: 500; color: #7c3aed; text-transform: uppercase; letter-spacing: 0.05em; }
+  .bab-title { font-size: 14px; font-weight: 500; color: #4c1d95; margin: 2px 0; }
+  .bab-items { font-size: 12px; color: #6d28d9; margin: 4px 0 0; line-height: 1.7; }
+  .note { position: absolute; right: -8px; top: -8px; background: #fef9c3; border: 1px solid #fde68a; border-radius: 4px; padding: 3px 7px; font-size: 11px; color: #92400e; transform: rotate(2deg); }
+  .note.red { background: #fee2e2; border-color: #fca5a5; color: #991b1b; transform: rotate(-2deg); }
+  .timeline { display: flex; gap: 0; margin: 8px 0; }
+  .t-item { flex: 1; position: relative; }
+  .t-box { background: #f1f0eb; border: 0.5px solid #d4d2c9; border-radius: 6px; padding: 8px 10px; font-size: 12px; margin-right: 4px; text-align: center; }
+  .t-box.active { background: #ede9fe; border-color: #c4b5fd; }
+  .t-label { font-weight: 500; color: #4c1d95; font-size: 11px; }
+  .t-desc { color: #6b7280; font-size: 11px; margin-top: 2px; line-height: 1.4; }
+  .arrow-right { position: absolute; right: -2px; top: 50%; transform: translateY(-50%); color: #9ca3af; font-size: 14px; z-index: 1; }
+  .table-wrap { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); overflow: hidden; font-size: 12px; }
+  .table-wrap table { width: 100%; border-collapse: collapse; }
+  .table-wrap th { background: #f3f0f8; color: #4c1d95; font-weight: 500; padding: 8px 10px; text-align: left; border-bottom: 0.5px solid #e9d5ff; }
+  .table-wrap td { padding: 7px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: top; line-height: 1.5; }
+  .table-wrap tr:last-child td { border-bottom: none; }
+  .tag { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 20px; font-weight: 500; margin: 1px; }
+  .tag.t1 { background: #ede9fe; color: #6d28d9; }
+  .tag.t2 { background: #fce7f3; color: #9d174d; }
+  .tag.t3 { background: #d1fae5; color: #065f46; }
+  .handwrite { font-family: var(--font-serif); font-style: italic; color: #7c3aed; font-size: 12px; }
+  .underline-red { text-decoration: underline; text-decoration-color: #ef4444; text-decoration-style: wavy; }
+  .circle-note { display: inline-block; border: 2px solid #ef4444; border-radius: 50%; padding: 1px 6px; font-size: 11px; color: #dc2626; }
+  .rq-box { background: #f0fdf4; border: 1.5px dashed #6ee7b7; border-radius: var(--border-radius-md); padding: 10px 14px; font-size: 13px; color: #065f46; margin: 6px 0; }
+  .margin-note { color: #9ca3af; font-size: 11px; font-style: italic; border-left: 2px solid #e5e7eb; padding-left: 8px; margin: 4px 0; }
+  .highlight { background: #fef08a; padding: 1px 3px; border-radius: 2px; }
+</style>
+
+<div class="page">
+  <div class="title-block">
+    <div style="float:right; margin-top:-4px;">
+      <div class="sticky" style="font-size:11px;">Skripsi S1 Ilmu Komunikasi<br>Peminatan: Public Relations</div>
+    </div>
+    <div class="main-title">Membongkar Persona Selebritas: Analisis Peran Media Digital dan Jurnalisme Investigasi dalam Krisis <em>The Ellen Show</em> (2019–2021)</div>
+    <div class="subtitle">Pendekatan Ilmu Komunikasi — Peminatan Public Relations</div>
+    <div class="margin-note" style="margin-top:6px;">→ fokus ke 3 konsep utama PR: <span class="handwrite">reputation, crisis comm, brand authenticity</span></div>
+  </div>
+
+  <!-- ALUR KRISIS -->
+  <div class="section">
+    <div class="section-head">Visualisasi Alur Penelitian <span class="circle-note">penting!</span></div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-box">
+          <div class="t-label">Pre-Crisis</div>
+          <div class="t-desc">Rumor & whisper network di Twitter</div>
+        </div>
+        <span class="arrow-right">›</span>
+      </div>
+      <div class="t-item">
+        <div class="t-box active">
+          <div class="t-label">Crisis Trigger</div>
+          <div class="t-desc">Investigasi BuzzFeed (Jul 2020)</div>
+        </div>
+        <span class="arrow-right">›</span>
+      </div>
+      <div class="t-item">
+        <div class="t-box">
+          <div class="t-label">Crisis Peak</div>
+          <div class="t-desc">Rating turun + tekanan publik & advertiser</div>
+        </div>
+        <span class="arrow-right">›</span>
+      </div>
+      <div class="t-item">
+        <div class="t-box">
+          <div class="t-label">Post-Crisis</div>
+          <div class="t-desc">Penutupan acara (2022)</div>
+        </div>
+      </div>
+    </div>
+    <div class="sticky blue" style="font-size:11px; margin-top:4px;">ini "efek domino" — cocok jadi kerangka analisis per bab!</div>
+  </div>
+
+  <!-- SISTEMATIKA BAB -->
+  <div class="section">
+    <div class="section-head">Sistematika Penulisan</div>
+
+    <div class="bab">
+      <div class="note">paling krusial!</div>
+      <div class="bab-num">Bab I</div>
+      <div class="bab-title">Pendahuluan</div>
+      <div class="bab-items">
+        I.1 Latar Belakang Masalah &nbsp;·&nbsp; I.2 Identifikasi Masalah<br>
+        I.3 Rumusan Masalah &nbsp;·&nbsp; I.4 Tujuan &nbsp;·&nbsp; I.5 Manfaat
+      </div>
+    </div>
+
+    <div class="bab" style="border-color: #a7f3d0; background: #ecfdf5;">
+      <div class="bab-num" style="color:#065f46;">Bab II</div>
+      <div class="bab-title" style="color:#065f46;">Landasan Teori</div>
+      <div class="bab-items" style="color:#047857;">
+        Reputation Management · Crisis Communication (Coombs SCCT) · Brand Authenticity · Framing Theory · Agenda Setting
+      </div>
+    </div>
+
+    <div class="bab" style="border-color:#fca5a5; background:#fff1f2;">
+      <div class="bab-num" style="color:#991b1b;">Bab III</div>
+      <div class="bab-title" style="color:#991b1b;">Metode Penelitian</div>
+      <div class="bab-items" style="color:#b91c1c;">Kualitatif — Studi Kasus (case study) · Analisis teks media · Wawancara (jika memungkinkan)</div>
+    </div>
+
+    <div class="bab" style="border-color:#fde68a; background:#fffbeb;">
+      <div class="bab-num" style="color:#92400e;">Bab IV</div>
+      <div class="bab-title" style="color:#92400e;">Objek Penelitian</div>
+      <div class="bab-items" style="color:#b45309;">The Ellen DeGeneres Show · Timeline krisis · Profil aktor kunci (Ellen, produser, crew)</div>
+    </div>
+
+    <div class="bab">
+      <div class="bab-num">Bab V</div>
+      <div class="bab-title">Analisis Data & Pembahasan</div>
+      <div class="bab-items">Data mentah → Interpretasi → Pembahasan dengan teori</div>
+    </div>
+
+    <div class="bab" style="border-color: #c4b5fd; background:#f5f3ff;">
+      <div class="bab-num" style="color:#5b21b6;">Bab VI</div>
+      <div class="bab-title" style="color:#5b21b6;">Penutup</div>
+      <div class="bab-items" style="color:#6d28d9;">VI.1 Kesimpulan &nbsp;·&nbsp; VI.2 Saran + Daftar Pustaka</div>
+    </div>
+  </div>
+
+  <!-- RUMUSAN MASALAH -->
+  <div class="section">
+    <div class="section-head">Draft Rumusan Masalah</div>
+    <div class="rq-box">RQ1: Bagaimana peran media digital (Twitter/YouTube) dalam membentuk narasi krisis reputasi <em>The Ellen Show</em>?</div>
+    <div class="rq-box">RQ2: Bagaimana jurnalisme investigasi (BuzzFeed) berfungsi sebagai crisis trigger dalam meruntuhkan persona publik Ellen DeGeneres?</div>
+    <div class="rq-box">RQ3: Bagaimana respons manajemen krisis <em>The Ellen Show</em> dianalisis melalui pendekatan PR (SCCT/Image Restoration)?</div>
+    <div class="sticky pink" style="font-size:11px; margin-top:4px;">RQ harus selaras dg teori di Bab II — jangan beda ranah!</div>
+  </div>
+
+  <!-- TABEL PENELITIAN TERDAHULU -->
+  <div class="section">
+    <div class="section-head">Penelitian Terdahulu <span class="handwrite">(minimal 3 jurnal)</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Peneliti & Tahun</th>
+            <th>Tema</th>
+            <th>Teori</th>
+            <th>Metode</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Jurnal A (2020)</td>
+            <td>Crisis communication brand selebritas di media sosial</td>
+            <td>Image Restoration Theory</td>
+            <td><span class="tag t1">Kualitatif</span><span class="tag t2">Studi Kasus</span></td>
+          </tr>
+          <tr>
+            <td>Jurnal B (2021)</td>
+            <td>Framing media online pada skandal public figure</td>
+            <td>Framing Theory</td>
+            <td><span class="tag t1">Kualitatif</span><span class="tag t3">Analisis Teks</span></td>
+          </tr>
+          <tr>
+            <td>Jurnal C (2022)</td>
+            <td>Reputasi korporat dan jurnalisme investigasi</td>
+            <td>SCCT (Coombs)</td>
+            <td><span class="tag t1">Kualitatif</span><span class="tag t2">Studi Kasus</span></td>
+          </tr>
+          <tr style="background:#f5f3ff;">
+            <td><strong>Penelitian ini (2024)</strong></td>
+            <td><span class="underline-red">Integrasi media digital + jurnalisme investigasi</span> dalam krisis selebritas</td>
+            <td>SCCT + Brand Authenticity + Framing</td>
+            <td><span class="tag t1">Kualitatif</span><span class="tag t2">Multi-lens</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="margin-note" style="margin-top:6px;">Inovasi penelitian: <span class="highlight">mengintegrasikan 2 aktor eksternal</span> (media sosial & jurnalisme investigasi) sebagai satu sistem krisis — belum dilakukan di penelitian sebelumnya</div>
+  </div>
+
+  <!-- TEORI UTAMA -->
+  <div class="section">
+    <div class="section-head">Teori Utama (Bab II)</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+      <div class="sticky" style="font-size:11px; transform:rotate(-0.5deg);">① SCCT — Coombs<br><em>crisis type → strategy</em></div>
+      <div class="sticky blue" style="font-size:11px; transform:rotate(1deg);">② Image Restoration<br><em>Benoit (1995)</em></div>
+      <div class="sticky green" style="font-size:11px; transform:rotate(-1deg);">③ Framing Theory<br><em>Entman / Gitlin</em></div>
+      <div class="sticky pink" style="font-size:11px; transform:rotate(0.5deg);">④ Brand Authenticity<br><em>Morhart et al.</em></div>
+    </div>
+    <div class="margin-note">→ pastikan definisi tiap teori min. 3 sumber berbeda! jangan hanya satu kutipan.</div>
+  </div>
+
+  <!-- CATATAN AKHIR -->
+  <div style="border-top: 1px dashed #d4d2c9; padding-top:1rem; margin-top:0.5rem; display:flex; gap:10px; align-items:flex-start;">
+    <div class="sticky" style="font-size:11px; flex-shrink:0;">Gap penelitian:<br>media sosial sbg<br>pre-crisis stage ← baru!</div>
+    <div style="font-size:12px; color:var(--color-text-secondary); line-height:1.6;">
+      <strong>Metode yang disarankan:</strong> Kualitatif — Studi Kasus (Robert K. Yin). Data: berita BuzzFeed, tweet/hashtag, transkrip pernyataan Ellen, laporan rating Nielsen.<br>
+      <span class="handwrite">Keterbaruan = gabungan 2 variabel eksternal dalam 1 kerangka analisis krisis PR.</span>
+    </div>
+  </div>
+</div>
